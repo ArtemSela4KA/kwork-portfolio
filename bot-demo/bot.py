@@ -192,26 +192,46 @@ def run_once(config: dict, state: dict, tg: Telegram | None, dry: bool) -> dict:
     return state
 
 
+def poll_commands(config: dict, state: dict, tg: Telegram, timeout: int = 25) -> dict:
+    """Один цикл опроса команд. Возвращает обновлённое состояние."""
+    offset = int(state.get("offset", 0))
+    for update in tg.updates(offset, timeout=timeout):
+        offset = max(offset, int(update.get("update_id", 0)) + 1)
+        message = update.get("message") or {}
+        chat = str((message.get("chat") or {}).get("id") or "")
+        if chat and not config.get("chat_id"):
+            config["chat_id"] = chat
+            save_config(config)
+            print(f"chat_id сохранён из сообщения: {chat}")
+        answer = handle_command(message.get("text", ""), state, config)
+        if chat:
+            tg.send(chat, answer)
+    state["offset"] = offset
+    return state
+
+
 def run_loop(config: dict, state: dict, tg: Telegram) -> int:
+    """Команды отвечают сразу (long polling), лента проверяется по интервалу."""
     interval = int(config.get("interval_sec", 300))
     print(f"цикл каждые {interval} с, источник: {config['feed_url']}")
-    while True:
-        offset = int(state.get("offset", 0))
-        for update in tg.updates(offset, timeout=10):
-            offset = max(offset, int(update.get("update_id", 0)) + 1)
-            message = update.get("message") or {}
-            chat = str((message.get("chat") or {}).get("id") or "")
-            if chat and not config.get("chat_id"):
-                config["chat_id"] = chat
-                save_config(config)
-                print(f"chat_id сохранён из сообщения: {chat}")
-            answer = handle_command(message.get("text", ""), state, config)
-            if chat:
-                tg.send(chat, answer)
-        state["offset"] = offset
-        state = run_once(config, state, tg, dry=False)
+    print("команды в чате: /check, /status, /mute, /unmute")
+    last_check = 0.0
+    try:
+        while True:
+            if time.time() - last_check >= interval:
+                state = run_once(config, state, tg, dry=False)
+                save_state(state)
+                last_check = time.time()
+            try:
+                state = poll_commands(config, state, tg, timeout=25)
+                save_state(state)
+            except RuntimeError as exc:
+                print("ошибка опроса:", exc)
+                time.sleep(5)
+    except KeyboardInterrupt:
+        print("\nостановлено пользователем")
         save_state(state)
-        time.sleep(interval)
+        return 0
 
 
 def main() -> int:
