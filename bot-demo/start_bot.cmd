@@ -6,7 +6,7 @@ title Telegram bot: monitoring demo
 echo ============================================
 echo   Telegram bot - RSS monitoring demo
 echo   Keep this window open while bot is running.
-echo   Stop with Ctrl+C.
+echo   Stop: Ctrl+C (closes the window in 5 sec)
 echo ============================================
 echo.
 
@@ -25,6 +25,13 @@ if errorlevel 1 (
 )
 
 %PY% bot.py --loop
+set RC=%errorlevel%
 echo.
-echo Bot stopped. Exit code: %errorlevel%
-pause
+if "%RC%"=="0" (
+  echo Bot stopped. Closing window in 5 seconds...
+  timeout /t 5 >nul
+) else (
+  echo Bot stopped with code %RC%.
+  echo Read the message above, then press any key.
+  pause
+)
