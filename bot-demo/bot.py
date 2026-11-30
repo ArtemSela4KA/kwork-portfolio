@@ -53,6 +53,10 @@ def load_config() -> dict:
     return config
 
 
+def save_config(config: dict) -> None:
+    CONFIG_PATH.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def load_token() -> str:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if token:
@@ -199,6 +203,7 @@ def run_loop(config: dict, state: dict, tg: Telegram) -> int:
             chat = str((message.get("chat") or {}).get("id") or "")
             if chat and not config.get("chat_id"):
                 config["chat_id"] = chat
+                save_config(config)
                 print(f"chat_id сохранён из сообщения: {chat}")
             answer = handle_command(message.get("text", ""), state, config)
             if chat:
