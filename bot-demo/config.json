@@ -1,0 +1,7 @@
+{
+  "feed_url": "https://news.ycombinator.com/rss",
+  "source_name": "Hacker News",
+  "interval_sec": 300,
+  "max_items_per_message": 10,
+  "chat_id": ""
+}
