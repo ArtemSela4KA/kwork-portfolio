@@ -1,0 +1,16 @@
+# Секреты и локальные данные — не публикуются
+secrets/
+data/
+out/
+.env
+*.token
+*.key
+*.pem
+state.json
+token.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
