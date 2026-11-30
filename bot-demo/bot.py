@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
 STATE_DIR = ROOT / "data"
 STATE_PATH = STATE_DIR / "state.json"
+PID_FILE = STATE_DIR / "bot.pid"
 API = "https://api.telegram.org/bot{token}/{method}"
 LOG = logging.getLogger("bot")
 
@@ -98,11 +99,13 @@ class Telegram:
         self.token = token
         self.timeout = timeout
 
-    def call(self, method: str, payload: dict | None = None) -> dict:
+    def call(self, method: str, payload: dict | None = None,
+             client_timeout: float | None = None) -> dict:
         data = urllib.parse.urlencode(payload or {}).encode()
         request = urllib.request.Request(API.format(token=self.token, method=method), data=data)
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request,
+                                        timeout=client_timeout or self.timeout) as response:
                 body = json.loads(response.read().decode("utf-8", errors="replace"))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
@@ -127,9 +130,21 @@ class Telegram:
             "disable_web_page_preview": "true",
         })
 
-    def updates(self, offset: int, timeout: int = 0) -> list[dict]:
-        return self.call("getUpdates", {"offset": offset, "timeout": timeout,
-                                        "allowed_updates": json.dumps(["message"])})
+    def updates(self, offset: int, timeout: int = 25) -> list[dict]:
+        """Long polling: сервер держит запрос `timeout` секунд, клиент ждёт дольше.
+
+        Если клиентский таймаут равен серверному, соединение рвётся чуть раньше
+        ответа — в консоли появляется «The read operation timed out».
+        """
+        payload = {"offset": offset, "timeout": timeout,
+                   "allowed_updates": json.dumps(["message"])}
+        return self.call("getUpdates", payload, client_timeout=timeout + 15)
+
+
+def is_transient(error: str) -> bool:
+    """Таймаут long polling — штатное событие, а не ошибка бота."""
+    text = (error or "").lower()
+    return "timed out" in text or "timeout" in text
 
 
 # -------------------------------------------------------------------- логика
@@ -210,8 +225,49 @@ def poll_commands(config: dict, state: dict, tg: Telegram, timeout: int = 25) ->
     return state
 
 
+def pid_alive(pid: int) -> bool:
+    """Проверка живости процесса. os.kill(pid, 0) на Windows убивает процесс."""
+    if pid <= 0:
+        return False
+    if os.name == "posix":
+        try:
+            os.kill(pid, 0)
+            return True
+        except OSError:
+            return False
+    try:
+        import ctypes
+
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+        if not handle:
+            return False
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def other_instance() -> int:
+    """PID уже запущенного экземпляра, иначе 0."""
+    if not PID_FILE.exists():
+        return 0
+    try:
+        pid = int(PID_FILE.read_text(encoding="utf-8").strip())
+    except (TypeError, ValueError):
+        return 0
+    return pid if pid != os.getpid() and pid_alive(pid) else 0
+
+
 def run_loop(config: dict, state: dict, tg: Telegram) -> int:
     """Команды отвечают сразу (long polling), лента проверяется по интервалу."""
+    other = other_instance()
+    if other:
+        print(f"Бот уже запущен (pid={other}). Закройте то окно, иначе Telegram "
+              f"будет отдавать обновления случайному экземпляру (409 Conflict).")
+        return 1
+    STATE_DIR.mkdir(exist_ok=True)
+    PID_FILE.write_text(str(os.getpid()), encoding="utf-8")
+
     interval = int(config.get("interval_sec", 300))
     print(f"цикл каждые {interval} с, источник: {config['feed_url']}")
     print("команды в чате: /check, /status, /mute, /unmute")
@@ -219,19 +275,38 @@ def run_loop(config: dict, state: dict, tg: Telegram) -> int:
     try:
         while True:
             if time.time() - last_check >= interval:
-                state = run_once(config, state, tg, dry=False)
-                save_state(state)
+                try:
+                    state = run_once(config, state, tg, dry=False)
+                    save_state(state)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"проверка ленты не удалась: {exc}")
+                    time.sleep(5)
                 last_check = time.time()
             try:
                 state = poll_commands(config, state, tg, timeout=25)
                 save_state(state)
+            except KeyboardInterrupt:
+                raise
             except RuntimeError as exc:
+                if is_transient(str(exc)):
+                    continue  # пауза между long polling — это норма
+                if "409" in str(exc):
+                    print("Другой экземпляр бота уже забирает обновления (409). "
+                          "Закройте второе окно — этот запуск остановлен.")
+                    return 1
                 print("ошибка опроса:", exc)
                 time.sleep(5)
     except KeyboardInterrupt:
         print("\nостановлено пользователем")
         save_state(state)
         return 0
+    finally:
+        if PID_FILE.exists():
+            try:
+                if PID_FILE.read_text(encoding="utf-8").strip() == str(os.getpid()):
+                    PID_FILE.unlink()
+            except OSError:
+                pass
 
 
 def main() -> int:
