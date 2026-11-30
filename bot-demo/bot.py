@@ -283,7 +283,7 @@ def run_loop(config: dict, state: dict, tg: Telegram) -> int:
                     time.sleep(5)
                 last_check = time.time()
             try:
-                state = poll_commands(config, state, tg, timeout=25)
+                state = poll_commands(config, state, tg, timeout=10)
                 save_state(state)
             except KeyboardInterrupt:
                 raise
@@ -297,7 +297,7 @@ def run_loop(config: dict, state: dict, tg: Telegram) -> int:
                 print("ошибка опроса:", exc)
                 time.sleep(5)
     except KeyboardInterrupt:
-        print("\nостановлено пользователем")
+        print("\nостановлено пользователем (Ctrl+C). Окно сейчас закроется.")
         save_state(state)
         return 0
     finally:
