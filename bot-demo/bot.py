@@ -35,7 +35,7 @@ API = "https://api.telegram.org/bot{token}/{method}"
 LOG = logging.getLogger("bot")
 
 if hasattr(sys.stdout, "reconfigure"):  # консоль Windows не умеет эмодзи в cp1251
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
 
 
 # ---------------------------------------------------------------- конфигурация
@@ -212,8 +212,9 @@ def run_loop(config: dict, state: dict, tg: Telegram) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Telegram-бот мониторинга RSS (демо)")
     parser.add_argument("--once", action="store_true", help="один проход")
-    parser.add_argument("--loop", action="store_true", help="постоянная работа")
+    parser.add_argument("--loop", action="store_true", help="постоянная работа (по умолчанию)")
     parser.add_argument("--dry-run", action="store_true", help="не отправлять в Telegram")
+    parser.add_argument("--pause", action="store_true", help="ждать Enter перед закрытием окна")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
@@ -221,21 +222,40 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+    # Без флагов — работаем как бот (двойной клик по файлу должен запускать бота,
+    # а не делать один проход и закрывать окно).
+    if not args.once and not args.loop and not args.dry_run:
+        args.loop = True
+
     config = load_config()
     state = load_state()
-    tg = None if args.dry_run else Telegram(load_token())
-    if tg is not None:
-        me = tg.get_me()
-        print(f'бот: @{me.get("username")} (id {me.get("id")})')
+    try:
+        tg = None if args.dry_run else Telegram(load_token())
+        if tg is not None:
+            me = tg.get_me()
+            print(f'бот: @{me.get("username")} (id {me.get("id")})')
+            print(f'источник: {config.get("source_name")} — {config.get("feed_url")}')
+            if not config.get("chat_id"):
+                print("chat_id ещё не известен: напишите боту /start — он запомнит чат")
 
-    if args.loop:
-        if tg is None:
-            raise SystemExit("--loop требует токен (без --dry-run)")
-        return run_loop(config, state, tg)
+        if args.loop:
+            if tg is None:
+                raise SystemExit("--loop требует токен (без --dry-run)")
+            return run_loop(config, state, tg)
 
-    state = run_once(config, state, tg, dry=args.dry_run)
-    save_state(state)
-    return 0
+        state = run_once(config, state, tg, dry=args.dry_run)
+        save_state(state)
+        return 0
+    except RuntimeError as exc:
+        print(f"\nОшибка: {exc}")
+        print("Проверьте secrets/token.txt и что бот запущен через @BotFather.")
+        return 2
+    finally:
+        if args.pause:
+            try:
+                input("\nГотово. Нажмите Enter, чтобы закрыть окно…")
+            except EOFError:
+                pass
 
 
 if __name__ == "__main__":
