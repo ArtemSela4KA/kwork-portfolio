@@ -6,7 +6,8 @@
 | Проект | Что показывает | Тесты |
 |---|---|---|
 | [`parser-demo/`](parser-demo/) | сбор данных с пагинацией, дедупликация, CSV/JSON, повторы при сбоях | 9 |
-| [`bot-demo/`](bot-demo/) | Telegram-бот: мониторинг RSS, состояние между запусками, команды в чате | 16 |
+| [`bot-demo/`](bot-demo/) | Telegram-бот: мониторинг RSS, состояние между запусками, команды в чате | 23 |
+| [`server-demo/`](server-demo/) | генератор конфигов VLESS+Reality и WireGuard, X25519 по RFC 7748, `install.sh` | 19 |
 
 ## Быстрый старт
 
@@ -22,6 +23,11 @@ python -m unittest discover -s tests -v
 # бот
 cd ../bot-demo
 python bot.py --dry-run          # без токена и без отправки
+python -m unittest discover -s tests -v
+
+# сервер
+cd ../server-demo
+python server_setup.py --protocol vless --out out --with-install
 python -m unittest discover -s tests -v
 ```
 
