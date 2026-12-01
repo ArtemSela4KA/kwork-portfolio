@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Линия — студия дизайна интерьера</title>
+  <meta name="description" content="Студия «Линия»: дизайн-проект квартиры, дома и коммерческого пространства. Замеры, планировка, визуализации, авторский надзор.">
+  <meta property="og:title" content="Линия — студия дизайна интерьера">
+  <meta property="og:description" content="Дизайн-проект интерьера с визуализациями и авторским надзором.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Линия — на главную">
+        <span class="logo-mark" aria-hidden="true">Л</span>
+        <span class="logo-text">Линия<small>студия интерьера</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">О студии</a>
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <a class="header-phone" href="tel:+79000000000">+7 900 000-00-00</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <a href="#about">О студии</a>
+      <a href="#services">Услуги</a>
+      <a href="#projects">Проекты</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contact">Контакты</a>
+      <a class="mobile-phone" href="tel:+79000000000">+7 900 000-00-00</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <img class="hero-image" src="assets/img/hero.jpg" alt="Светлая гостиная с белым диваном и панорамным остеклением" width="960" height="640">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Дизайн интерьера с 2013 года</p>
+        <h1>Интерьеры, в которых<br>хочется жить</h1>
+        <p class="hero-lead">
+          Проектируем квартиры, дома и коммерческие пространства: от планировки
+          и визуализаций до авторского надзора на стройке.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Обсудить проект</a>
+          <a class="button button-ghost" href="#projects">Смотреть работы</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Студия в цифрах">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat-value">12</span><span class="stat-label">лет практики</span></div>
+        <div class="stat"><span class="stat-value">148</span><span class="stat-label">проектов сдано</span></div>
+        <div class="stat"><span class="stat-value">6</span><span class="stat-label">человек в студии</span></div>
+        <div class="stat"><span class="stat-value">40</span><span class="stat-label">м² средняя площадь</span></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <img src="assets/img/about.jpg" alt="Интерьер гостиной с деревянными панелями и мягким светом" width="1200" height="1600" loading="lazy">
+        </div>
+        <div class="about-text reveal">
+          <p class="eyebrow">О студии</p>
+          <h2>Сначала сценарии жизни,<br>потом мебель</h2>
+          <p>
+            Мы не рисуем «красивые картинки». Сначала разбираемся, как вы живёте:
+            где завтракаете, где работаете, сколько гостей бывает и куда складывать
+            лыжи. Только после этого появляется планировка.
+          </p>
+          <p>
+            Проект делает команда из трёх человек: дизайнер, инженер и менеджер
+            комплектации. Поэтому чертёж не расходится с реальностью, а сроки
+            не превращаются в «ещё месяц».
+          </p>
+          <ul class="check-list">
+            <li>Работаем по договору с фиксированной сметой</li>
+            <li>Показываем 3 варианта планировки до визуализаций</li>
+            <li>Комплектация по закупочным ценам — без наценки</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Услуги</p>
+          <h2>Три способа работать вместе</h2>
+          <p class="section-lead">Можно взять полный цикл, а можно только проект или только надзор — если дизайн уже есть.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <h3>Дизайн-проект</h3>
+            <p class="card-price">от 3 500 ₽/м²</p>
+            <ul>
+              <li>Обмеры и 3 варианта планировки</li>
+              <li>Визуализации всех помещений</li>
+              <li>Рабочие чертежи: 28 листов</li>
+              <li>Ведомость отделки и мебели</li>
+            </ul>
+            <p class="card-term">Срок: 30–45 дней</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Авторский надзор</h3>
+            <p class="card-price">от 25 000 ₽/мес</p>
+            <ul>
+              <li>Выезды на объект два раза в месяц</li>
+              <li>Проверка соответствия проекту</li>
+              <li>Ответы на вопросы бригады в тот же день</li>
+              <li>Фотоотчёт после каждого выезда</li>
+            </ul>
+            <p class="card-term">Срок: по длительности работ</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Комплектация</h3>
+            <p class="card-price">10% от бюджета</p>
+            <ul>
+              <li>Подбор мебели, света и сантехники</li>
+              <li>Проверка наличия и сроков поставки</li>
+              <li>Приёмка и приём поставок на объекте</li>
+              <li>Замена позиций при срыве сроков</li>
+            </ul>
+            <p class="card-term">Срок: параллельно с проектом</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Проекты</p>
+          <h2>Последние работы</h2>
+          <p class="section-lead">Шесть проектов за последние два года: квартиры, дом и кофейня.</p>
+        </div>
+
+        <div class="projects-grid">
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p2.jpg" alt="Кухня с зелёным фартуком и встроенной техникой" width="1024" height="683" loading="lazy">
+            <span class="project-meta"><strong>Кухня в ЖК «Север»</strong><span>24 м² · 2025</span></span>
+          </a>
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p3.jpg" alt="Спальня с деревянными панелями и тёплым светом" width="1024" height="576" loading="lazy">
+            <span class="project-meta"><strong>Спальня в загородном доме</strong><span>32 м² · 2025</span></span>
+          </a>
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p4.jpg" alt="Рабочее место у окна: монитор, клавиатура, мышь" width="960" height="640" loading="lazy">
+            <span class="project-meta"><strong>Домашний кабинет</strong><span>14 м² · 2024</span></span>
+          </a>
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p5.jpg" alt="Ванная комната в светлых тонах с зеркалом" width="1024" height="683" loading="lazy">
+            <span class="project-meta"><strong>Ванная в «сталинке»</strong><span>9 м² · 2024</span></span>
+          </a>
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p6.jpg" alt="Интерьер кофейни с деревянными столами и мягким светом" width="1200" height="1804" loading="lazy">
+            <span class="project-meta"><strong>Кофейня «Тёплый хлеб»</strong><span>96 м² · 2023</span></span>
+          </a>
+          <a class="project reveal" href="projects.html">
+            <img src="assets/img/p7.jpg" alt="Лобби с арочными проёмами и кожаными креслами" width="1200" height="1412" loading="lazy">
+            <span class="project-meta"><strong>Апартаменты в лофте</strong><span>120 м² · 2023</span></span>
+          </a>
+        </div>
+
+        <div class="projects-more reveal">
+          <a class="button button-outline" href="projects.html">Все проекты</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Как работаем</p>
+          <h2>Четыре шага до готового интерьера</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Знакомство</h3>
+            <p>Час разговора о том, как вы живёте, и осмотр объекта. Бесплатно.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Планировка</h3>
+            <p>Три варианта планировки с расстановкой мебели и сценариями движения.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Проект</h3>
+            <p>Визуализации, рабочие чертежи, ведомости отделки и оборудования.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <h3>Реализация</h3>
+            <p>Надзор на стройке, комплектация, приёмка работ и финальная съёмка.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Что говорят клиенты</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review reveal">
+            <p>«Планировка поменялась дважды — и оба раза студия переделывала без разговоров про доплату. В итоге кухня стала главной комнатой в доме».</p>
+            <footer>Анна, квартира 74 м²</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>«Смета совпала с финальной суммой. Для стройки это редкость: заложили резерв, но он остался».</p>
+            <footer>Дмитрий, дом 160 м²</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>«Открыли кофейню на две недели раньше срока. Проект был готов к монтажу, поставщики приехали по графику».</p>
+            <footer>Марина, кофейня 96 м²</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-text reveal">
+          <p class="eyebrow">Контакты</p>
+          <h2>Расскажите о проекте</h2>
+          <p>
+            Ответим в течение рабочего дня. Если удобнее голосом — позвоните,
+            первая консультация бесплатная.
+          </p>
+
+          <dl class="contact-list">
+            <dt>Телефон</dt>
+            <dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd>
+            <dt>Почта</dt>
+            <dd><a href="mailto:hello@linea-studio.example">hello@linea-studio.example</a></dd>
+            <dt>Адрес</dt>
+            <dd>Москва, ул. Примерная, 12, офис 4</dd>
+            <dt>Часы</dt>
+            <dd>Пн–Пт, 10:00–19:00</dd>
+          </dl>
+        </div>
+
+        <form class="contact-form reveal" action="mailto:hello@linea-studio.example" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="name">Как вас зовут</label>
+            <input id="name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Имя">
+            <span class="field-error" data-error-for="name" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон или почта</label>
+            <input id="phone" name="phone" type="text" required minlength="5" autocomplete="tel" placeholder="+7 900 000-00-00">
+            <span class="field-error" data-error-for="phone" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Что планируете</label>
+            <textarea id="message" name="message" rows="4" required minlength="10" placeholder="Квартира 68 м², нужен проект и надзор"></textarea>
+            <span class="field-error" data-error-for="message" aria-live="polite"></span>
+          </div>
+
+          <button class="button button-primary button-wide" type="submit">Отправить заявку</button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo logo-footer" href="index.html">
+          <span class="logo-mark" aria-hidden="true">Л</span>
+          <span class="logo-text">Линия<small>студия интерьера</small></span>
+        </a>
+        <p class="footer-note">Демонстрационный сайт для портфолио. Компания, адрес и отзывы вымышлены.</p>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <a href="#about">О студии</a>
+        <a href="#services">Услуги</a>
+        <a href="projects.html">Проекты</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div>
+        <p class="footer-title">Фотографии</p>
+        <p><a href="assets/img/CREDITS.md">Авторы и лицензии</a></p>
+        <p class="footer-copy">© <span data-year>2026</span> Линия</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
