@@ -58,6 +58,11 @@ python scripts/check_site.py
 
 ## Публикация
 
-Хостинг не требуется: сайт статический. Бесплатный вариант — GitHub Pages:
-положить папку в публичный репозиторий и включить Pages в настройках. Домен
-будет вида `имя.github.io/репозиторий`.
+Хостинг не требуется: сайт статический. Живёт на GitHub Pages из папки `docs/`
+ветки `main` — бесплатно и без карты:
+
+**https://artemsela4ka.github.io/kwork-portfolio/**
+
+Локальная папка называется `site-demo`, в репозиторий её содержимое попадает
+в `docs/` — этого требует GitHub Pages (он публикует только корень или `/docs`).
+При обновлении сайта: `python scripts/upload_github.py --dir portfolio/site-demo --repo kwork-portfolio --prefix docs`.
