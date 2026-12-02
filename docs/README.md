@@ -39,10 +39,3 @@ python scripts/check_site.py
 
 Скрипт смотрит битые ссылки, картинки без `alt`, классы без стилей, синтаксис JS,
 баланс скобок в CSS, внешние запросы и вес страницы.
-
-
-
-
-Локальная папка называется `site-demo`, в репозиторий её содержимое попадает
-в `docs/` — этого требует GitHub Pages (он публикует только корень или `/docs`).
-При обновлении сайта: `python scripts/upload_github.py --dir portfolio/site-demo --repo kwork-portfolio --prefix docs`.
